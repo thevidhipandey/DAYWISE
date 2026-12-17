@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Your days, thoughtfully planned." />
+    <meta name="theme-color" content="#F5F2F0" />
+    <title>daywise.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <!-- Sentient Variable (1) and Variable Italic (2) -->
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@1,2&display=swap" />
+    <script>
+      // Applied before first paint so the saved theme never flashes.
+      ;(function () {
+        var saved = null
+        try { saved = localStorage.getItem('daywise-theme') } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+/* Every theme difference lives in these tokens. Layout, spacing, radii and type never change with the theme. */
+:root {
+  color-scheme: light;
+  --bg-base: #f5f2f0;
+  --bg-mesh:
+    radial-gradient(52% 62% at 50% -4%, #c9e3ec 0%, #c9e3ec99 45%, transparent 100%),
+    radial-gradient(42% 62% at 102% 30%, #dfc4ec 0%, #dfc4ec99 45%, transparent 100%),
+    radial-gradient(34% 64% at 4% 12%, #f6dbd2 0%, #f6dbd299 45%, transparent 100%),
+    radial-gradient(40% 48% at 100% 96%, #f9e4b6 0%, #f9e4b699 45%, transparent 100%),
+    radial-gradient(56% 46% at 30% 104%, #daefc9 0%, #daefc999 45%, transparent 100%);
+
+  --ink: #2d2633;
+  --ink-muted: #6a6173;
+  --hairline: rgb(45 38 51 / 0.1);
+
+  --sidebar: rgb(255 255 255 / 0.49);
+  --mobile-nav: rgb(255 255 255 / 0.67);
+  --nav-ink: #2d2633;
+  --nav-active: rgb(161 227 255 / 0.62);
+  --nav-active-ink: #2d2633;
+
+  --glass: rgb(255 255 255 / 0.56);
+  --glass-border: rgb(255 255 255 / 0.85);
+  --glass-shadow: 0 12px 32px -12px rgb(106 97 115 / 0.18);
+  --control: rgb(255 255 255 / 0.5);
+  --popover: #fbf9f8;
+
+  --cta: rgb(161 227 255 / 0.78);
+  --cta-ink: #2d2633;
+  --selected: #a1e3ff;
+  --selected-ink: #2d2633;
+  --accent-2: #d5b0cf;
+  --focus: #2d2633;
+
+  --high: #ff9a8b;
+  --high-ink: #5c221a;
+  --medium: #ffc3a0;
+  --medium-ink: #5e3119;
+  --low: #fecf6a;
+  --low-ink: #59420d;
+
+  --wrapped: linear-gradient(110deg, #ff9a8b, #ffc3a0, #fecf6a, #a1e3ff);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-base: #120e10;
+  --bg-mesh:
+    radial-gradient(26% 40% at 12% -4%, #122b2766 0%, transparent 100%),
+    radial-gradient(56% 64% at 104% 2%, #7a341c 0%, #7a341c99 40%, transparent 100%),
+    radial-gradient(48% 62% at 104% 100%, #4a121c 0%, #4a121ccc 40%, transparent 100%),
+    radial-gradient(62% 66% at 48% 94%, #5e4521cc 0%, #5e452180 45%, transparent 100%);
+
+  --ink: #f4e3c1;
+  --ink-muted: #c8aea8;
+  --hairline: rgb(212 175 114 / 0.18);
+
+  --sidebar: rgb(19 15 17 / 0.81);
+  --mobile-nav: rgb(19 15 17 / 0.9);
+  --nav-ink: #c8aea8;
+  --nav-active: #c86a2e;
+  --nav-active-ink: #f4e3c1;
+
+  --glass: rgb(32 22 20 / 0.52);
+  --glass-border: rgb(212 175 114 / 0.3);
+  --glass-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45);
+  --control: rgb(59 40 34 / 0.7);
+  --popover: #211715;
+
+  --cta: #d86c34;
+  --cta-ink: #120e10;
+  --selected: #d4a24c;
+  --selected-ink: #120e10;
+  --accent-2: #5c2345;
+  --focus: #d4a24c;
+
+  --high: #b54238;
+  --high-ink: #f4e3c1;
+  --medium: #d86c34;
+  --medium-ink: #120e10;
+  --low: #25594e;
+  --low-ink: #f4e3c1;
+
+  --wrapped: linear-gradient(110deg, #6e1e2e, #5c2345, #d86c34, #d4a24c);
+}
+
+@theme inline {
+  --font-sans: 'Sentient', Georgia, 'Times New Roman', serif;
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-sidebar: var(--sidebar);
+  --color-mobile-nav: var(--mobile-nav);
+  --color-nav: var(--nav-ink);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-ink: var(--nav-active-ink);
+  --color-glass: var(--glass);
+  --color-edge: var(--glass-border);
+  --color-control: var(--control);
+  --color-popover: var(--popover);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-selected: var(--selected);
+  --color-selected-ink: var(--selected-ink);
+  --color-accent-2: var(--accent-2);
+  --color-high: var(--high);
+  --color-high-ink: var(--high-ink);
+  --color-medium: var(--medium);
+  --color-medium-ink: var(--medium-ink);
+  --color-low: var(--low);
+  --color-low-ink: var(--low-ink);
+  --radius-card: 20px;
+  --radius-control: 12px;
+}
+
+@layer base {
+  html {
+    background: var(--bg-base);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Fixed layer rather than background-attachment, which iOS ignores. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--bg-mesh), var(--bg-base);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(40px);
+  }
+  .eyebrow {
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
