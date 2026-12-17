@@ -7,7 +7,7 @@ Your days, thoughtfully planned. React, TypeScript, Vite, Tailwind CSS and Supab
 1. `npm install`
 2. `npm run dev`
 
-Without Supabase keys, the development build opens the app shell in preview, with no account.
+The app needs Supabase keys in `.env`. Without them it shows a short setup note.
 
 ## Connect Supabase
 
@@ -23,6 +23,6 @@ Later database changes go in `supabase/migrations/` as numbered files.
 
 - `src/app`: routes and the navigation list
 - `src/components`: brand, layout and shared controls
-- `src/features`: one folder per module (auth, theme and account so far)
-- `src/lib`: the Supabase client and small helpers
+- `src/features`: one folder per module (home, tasks, habits, events, subjects, search, quick-add, auth, theme and account so far)
+- `src/lib`: the Supabase client, row types, dates and query helpers
 - `src/index.css`: every Light and Dark token

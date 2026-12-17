@@ -13,7 +13,7 @@ export type Section = {
   phase: number
 }
 
-/** Order, icons and header copy come from the Figma frames. Home builds its own eyebrow and title. */
+/** Order, icons and header copy come from the Figma frames. Home has its own header in HomePage. */
 export const sections: Section[] = [
   { path: '/', label: 'Home', icon: House, eyebrow: '', title: '', subtitle: 'A little room for what matters today.', phase: 2 },
   { path: '/tasks', label: 'Tasks', icon: ListTodo, eyebrow: 'The task list', title: 'Tasks', subtitle: 'One list for everything you need to do.', phase: 3 },
