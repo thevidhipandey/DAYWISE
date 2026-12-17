@@ -29,7 +29,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
 
   const updateProfile = useCallback(
     async (changes: Partial<Profile>) => {
-      if (!supabase || !userId) return false
+      if (!userId) return false
       const { data, error } = await supabase
         .from('profiles').update(changes).eq('id', userId).select(COLUMNS).single<Profile>()
       if (error) return false
@@ -42,7 +42,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setProfile(null)
     setError(false)
-    if (!supabase || !userId) return
+    if (!userId) return
     let active = true
     supabase
       .from('profiles').select(COLUMNS).eq('id', userId).single<Profile>()

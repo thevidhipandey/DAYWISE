@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supabase } from '@/lib/supabase'
+import { supabase, supabaseConfigured } from '@/lib/supabase'
 
 const MESSAGES: Record<string, string> = {
   invalid_credentials: 'That email and password do not match. Try again, or reset your password.',
@@ -18,8 +18,8 @@ export function useAuthRequest() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function run(request: (client: NonNullable<typeof supabase>) => Promise<Result>) {
-    if (!supabase) {
+  async function run(request: (client: typeof supabase) => Promise<Result>) {
+    if (!supabaseConfigured) {
       setError('Supabase is not connected yet. Add the keys from .env.example to .env, then restart.')
       return false
     }

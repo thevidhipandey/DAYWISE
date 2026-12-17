@@ -12,7 +12,7 @@ export function RequireAuth() {
     return (
       <AuthLayout title="Almost ready." subtitle="daywise. is not connected to its database yet.">
         <p className="text-muted">
-          Add the Supabase URL and publishable key listed in .env.example, then build the app again.
+          Add the Supabase URL and publishable key listed in .env.example to .env, then restart the app.
         </p>
       </AuthLayout>
     )

@@ -6,7 +6,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 gap-[3px] border-t border-edge bg-mobile-nav px-[7px] pt-[22px] pb-[max(28px,env(safe-area-inset-bottom))] backdrop-blur-2xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-edge bg-mobile-nav px-1.5 pt-[22px] pb-[max(28px,env(safe-area-inset-bottom))] backdrop-blur-2xl lg:hidden"
     >
       {sections.map(({ path, label, icon: Icon }) => (
         <NavLink
@@ -15,9 +15,8 @@ export function MobileNav() {
           end={path === '/'}
           className={({ isActive }) =>
             cn(
-              'grid h-12 min-w-0 content-center justify-items-center gap-1.5 rounded-control',
-              // The longest label is set a touch smaller, as in Figma, and all shrink on narrow phones.
-              label === 'Academics' ? 'text-[min(9.5px,2.43vw)]' : 'text-[min(10.5px,2.69vw)]',
+              // Items grow from their own label width, so long labels get the same breathing room as short ones.
+              'grid h-12 flex-auto content-center justify-items-center gap-1.5 rounded-control text-[10px] min-[380px]:text-[10.5px]',
               isActive ? 'bg-nav-active font-medium text-nav-active-ink' : 'text-nav',
             )
           }

@@ -29,7 +29,7 @@ function AuthForm(props: {
           {props.error}
         </p>
       )}
-      <Button type="submit" disabled={props.pending} className="h-11 w-full">
+      <Button type="submit" disabled={props.pending} className="h-11! w-full">
         {props.pending ? 'One moment' : props.action}
       </Button>
     </form>
@@ -57,7 +57,7 @@ function GoogleButton() {
     run((client) => client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } }))
   return (
     <div className="mt-3 grid gap-2">
-      <Button variant="glass" className="h-11 w-full" disabled={pending} onClick={signIn}>
+      <Button variant="glass" className="h-11! w-full" disabled={pending} onClick={signIn}>
         Continue with Google
       </Button>
       {error && <p role="alert" className="text-[13px]">{error}</p>}

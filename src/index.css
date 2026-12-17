@@ -32,6 +32,12 @@
   --selected: #a1e3ff;
   --selected-ink: #2d2633;
   --accent-2: #d5b0cf;
+  --check: rgb(161 227 255 / 0.7);
+  --check-edge: rgb(45 38 51 / 0.3);
+  --progress: #7fc4e0;
+  --track: rgb(45 38 51 / 0.12);
+  --dot-task: #e07a5f;
+  --dot-event: #4a9cc0;
   --focus: #2d2633;
 
   --high: #ff9a8b;
@@ -42,6 +48,9 @@
   --low-ink: #59420d;
 
   --wrapped: linear-gradient(110deg, #ff9a8b, #ffc3a0, #fecf6a, #a1e3ff);
+  --wrapped-wash: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.2));
+  --wrapped-panel: rgb(255 255 255 / 0.45);
+  --wrapped-button: rgb(255 255 255 / 0.65);
 }
 
 [data-theme='dark'] {
@@ -74,6 +83,12 @@
   --selected: #d4a24c;
   --selected-ink: #120e10;
   --accent-2: #5c2345;
+  --check: #d4a24c;
+  --check-edge: rgb(212 175 114 / 0.6);
+  --progress: #d4a24c;
+  --track: rgb(212 175 114 / 0.18);
+  --dot-task: #d86c34;
+  --dot-event: #d4a24c;
   --focus: #d4a24c;
 
   --high: #b54238;
@@ -84,6 +99,9 @@
   --low-ink: #f4e3c1;
 
   --wrapped: linear-gradient(110deg, #6e1e2e, #5c2345, #d86c34, #d4a24c);
+  --wrapped-wash: linear-gradient(transparent, transparent);
+  --wrapped-panel: rgb(32 22 20 / 0.88);
+  --wrapped-button: rgb(32 22 20 / 0.72);
 }
 
 @theme inline {
@@ -105,6 +123,14 @@
   --color-selected: var(--selected);
   --color-selected-ink: var(--selected-ink);
   --color-accent-2: var(--accent-2);
+  --color-check: var(--check);
+  --color-check-edge: var(--check-edge);
+  --color-progress: var(--progress);
+  --color-track: var(--track);
+  --color-dot-task: var(--dot-task);
+  --color-dot-event: var(--dot-event);
+  --color-wrapped-panel: var(--wrapped-panel);
+  --color-wrapped-button: var(--wrapped-button);
   --color-high: var(--high);
   --color-high-ink: var(--high-ink);
   --color-medium: var(--medium);

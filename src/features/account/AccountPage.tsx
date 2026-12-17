@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Button } from '@/components/ui/Button'
-import { Field } from '@/components/ui/Field'
+import { Field, SelectField } from '@/components/ui/Field'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { cn } from '@/lib/cn'
 import { supabase } from '@/lib/supabase'
@@ -53,19 +53,11 @@ export function AccountPage() {
         {profile && (
           <form onSubmit={save} className="grid gap-4">
             <Field label="Name" name="name" defaultValue={profile.display_name ?? ''} maxLength={80} required />
-            <div className="grid gap-1.5">
-              <label htmlFor="timezone" className="text-[13px] font-medium">Time zone</label>
-              <select
-                id="timezone"
-                name="timezone"
-                defaultValue={profile.timezone}
-                className="h-11 w-full rounded-control border border-hairline bg-control px-3 text-base [&>option]:bg-popover"
-              >
-                {[...new Set([profile.timezone, 'UTC', ...Intl.supportedValuesOf('timeZone')])].map((zone) => (
-                  <option key={zone}>{zone}</option>
-                ))}
-              </select>
-            </div>
+            <SelectField label="Time zone" name="timezone" defaultValue={profile.timezone}>
+              {[...new Set([profile.timezone, 'UTC', ...Intl.supportedValuesOf('timeZone')])].map((zone) => (
+                <option key={zone}>{zone}</option>
+              ))}
+            </SelectField>
             <div className="flex items-center gap-4">
               <Button type="submit" disabled={status === 'saving'}>Save changes</Button>
               <span role="status" className="text-[13px] text-muted italic">
@@ -76,13 +68,11 @@ export function AccountPage() {
           </form>
         )}
 
-        {session ? (
+        {session && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5">
             <span className="text-[13px] break-all text-muted italic">{session.user.email}</span>
-            <Button variant="glass" onClick={() => supabase?.auth.signOut({ scope: 'local' })}>Sign out</Button>
+            <Button variant="glass" onClick={() => supabase.auth.signOut({ scope: 'local' })}>Sign out</Button>
           </div>
-        ) : (
-          <p className="text-muted italic">Your name, time zone and sign-out appear here once Supabase is connected.</p>
         )}
       </section>
     </>
