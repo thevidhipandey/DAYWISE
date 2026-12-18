@@ -13,9 +13,10 @@ The app needs Supabase keys in `.env`. Without them it shows a short setup note.
 
 1. Create a project at supabase.com.
 2. Run `supabase/schema.sql` once in its SQL Editor.
-3. Copy `.env.example` to `.env` and fill in the project URL and publishable key. Never use a secret or `service_role` key.
-4. In Authentication > URL Configuration, set the Site URL to `http://localhost:5173` and add `http://localhost:5173/**` as a redirect URL.
-5. Restart `npm run dev`.
+3. If the project was set up before Phase 4, also run each file in `supabase/migrations/` once, in order.
+4. Copy `.env.example` to `.env` and fill in the project URL and publishable key. Never use a secret or `service_role` key.
+5. In Authentication > URL Configuration, set the Site URL to `http://localhost:5173` and add `http://localhost:5173/**` as a redirect URL.
+6. Restart `npm run dev`.
 
 Later database changes go in `supabase/migrations/` as numbered files.
 
@@ -23,7 +24,7 @@ Later database changes go in `supabase/migrations/` as numbered files.
 
 - `src/app`: routes and the navigation list
 - `src/components`: brand, layout and shared controls
-- `src/features`: one folder per module (home, tasks, planner, habits, notes, academics, events, subjects, editor, search, quick-add, auth, theme and account)
+- `src/features`: one folder per module (home, tasks, planner, habits, notes, academics, wrapped, events, subjects, editor, search, quick-add, auth, theme and account)
 - `src/lib`: the Supabase client, row types, dates and query helpers
 - `src/index.css`: every Light and Dark token
 
@@ -34,3 +35,7 @@ The first task of a series keeps the rule (`recurrence_rule`) and its date (`rec
 ## Notes
 
 Notes are written in Markdown (with GitHub-style lists and checklists, via `react-markdown` and `remark-gfm`). Raw HTML in a note is shown as text, never run, and links open in a new tab.
+
+## How Weekly Wrapped counts
+
+A week runs Monday to Sunday in the time zone saved on the profile. Tasks done are tasks whose `completed_at` falls in the week; each repeat is its own row, so nothing is counted twice, and "tasks added" leaves out the repeats the app adds by itself. "On time" is the share of tasks due on days already reached that were finished by their due date. Focus time is the length of Planner time blocks that have a start and an end and have already happened. Carried forward lists tasks due in the week that were still open, once per repeating series. Once a week is over, its numbers are saved in `weekly_recap_snapshots` with the reflection, so later edits do not rewrite it. Charts use `recharts`, loaded only on the Wrapped page.

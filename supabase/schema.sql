@@ -42,6 +42,7 @@ create table public.syllabus_topics (
   title        text not null check (char_length(trim(title)) between 1 and 300),
   is_completed boolean not null default false,
   sort_order   integer not null default 0,
+  completed_at timestamptz,
   created_at   timestamptz not null default now(),
   foreign key (subject_id, user_id) references public.subjects (id, user_id) on delete cascade
 );
@@ -201,6 +202,21 @@ end $$;
 
 create trigger tasks_completion before insert or update on public.tasks
   for each row execute function public.sync_task_completion();
+
+-- A topic remembers when it was ticked off, for Weekly Wrapped.
+create function public.sync_topic_completion() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if new.is_completed then
+    new.completed_at := case when tg_op = 'UPDATE' and old.is_completed then old.completed_at else now() end;
+  else
+    new.completed_at := null;
+  end if;
+  return new;
+end $$;
+
+create trigger syllabus_topics_completion before insert or update on public.syllabus_topics
+  for each row execute function public.sync_topic_completion();
 
 -- Every new account gets a profile.
 create function public.handle_new_user() returns trigger

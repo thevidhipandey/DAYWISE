@@ -136,6 +136,8 @@
 }
 
 @theme inline {
+  --animate-story-next: story-next 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-story-back: story-back 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --font-sans: 'Sentient', Georgia, 'Times New Roman', serif;
   --color-ink: var(--ink);
   --color-muted: var(--ink-muted);
@@ -301,4 +303,12 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Weekly Wrapped story slides */
+@keyframes story-next {
+  from { opacity: 0; transform: translateX(28px); }
+}
+@keyframes story-back {
+  from { opacity: 0; transform: translateX(-28px); }
 }

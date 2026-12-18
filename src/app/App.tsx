@@ -1,4 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
 import { AccountPage } from '@/features/account/AccountPage'
@@ -15,8 +16,9 @@ import { TasksPage } from '@/features/tasks/TasksPage'
 import { AcademicsPage } from '@/features/academics/AcademicsPage'
 import { ThemeProvider } from '@/features/theme/ThemeProvider'
 import { queryClient } from '@/lib/query'
-import { SectionPage } from '@/pages/SectionPage'
-import { sections } from './navigation'
+
+// Wrapped brings the charting library, so it loads only when opened.
+const WrappedPage = lazy(() => import('@/features/wrapped/WrappedPage').then((module) => ({ default: module.WrappedPage })))
 
 export function App() {
   return (
@@ -41,7 +43,7 @@ export function App() {
                       <Route path="/habits" element={<HabitsPage />} />
                       <Route path="/notes" element={<NotesPage />} />
                       <Route path="/academics" element={<AcademicsPage />} />
-                      <Route path="/wrapped" element={<SectionPage section={sections[6]} />} />
+                      <Route path="/wrapped" element={<Suspense fallback={<p role="status" className="text-muted italic">Loading</p>}><WrappedPage /></Suspense>} />
                       <Route path="/account" element={<AccountPage />} />
                     </Route>
                   </Route>
