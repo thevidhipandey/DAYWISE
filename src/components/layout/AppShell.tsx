@@ -2,13 +2,17 @@ import { Outlet } from 'react-router'
 import { QuickAddProvider } from '@/features/quick-add/QuickAddProvider'
 import { SearchProvider } from '@/features/search/SearchProvider'
 import { ItemEditor } from '@/features/editor/ItemEditor'
+import { useAuth } from '@/features/auth/AuthProvider'
+import { OfflineNotice } from '@/features/pwa/OfflineNotice'
 import { useRepeatingTasks } from '@/features/tasks/queries'
+import { useLiveSync } from '@/lib/realtime'
 import { MobileNav } from './MobileNav'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 
 export function AppShell() {
   useRepeatingTasks()
+  useLiveSync(useAuth().session?.user.id)
   return (
     <QuickAddProvider>
       <SearchProvider>
@@ -31,6 +35,7 @@ export function AppShell() {
         </div>
         <MobileNav />
         <ItemEditor />
+        <OfflineNotice />
       </SearchProvider>
     </QuickAddProvider>
   )

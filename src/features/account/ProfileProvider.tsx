@@ -1,6 +1,7 @@
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { useTheme, type Theme } from '@/features/theme/ThemeProvider'
+import { isReachable, subscribeConnection } from '@/lib/connection'
 import { supabase } from '@/lib/supabase'
 
 export type Profile = { display_name: string | null; theme_preference: Theme | null; timezone: string }
@@ -11,6 +12,8 @@ type ProfileContext = {
   error: boolean
   /** Resolves true once saved. */
   updateProfile: (changes: Partial<Profile>) => Promise<boolean>
+  /** Saves the theme to this device now and to the account as soon as it can. */
+  saveTheme: (theme: Theme) => void
 }
 const Context = createContext<ProfileContext | null>(null)
 
@@ -39,6 +42,42 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     [userId],
   )
 
+  // A theme chosen while offline, or whose save failed, waits here and goes out when the connection is back.
+  const unsentTheme = useRef<Theme | null>(null)
+  const saveTheme = useCallback(
+    (theme: Theme) => {
+      setTheme(theme)
+      unsentTheme.current = theme
+      void updateProfile({ theme_preference: theme }).then((ok) => {
+        if (ok && unsentTheme.current === theme) unsentTheme.current = null
+      })
+    },
+    [setTheme, updateProfile],
+  )
+  useEffect(() => {
+    const retry = () => unsentTheme.current && saveTheme(unsentTheme.current)
+    addEventListener('online', retry)
+    const stop = subscribeConnection(() => isReachable() && retry())
+    return () => {
+      removeEventListener('online', retry)
+      stop()
+    }
+  }, [saveTheme])
+
+  // The same account changed on another device: follow it here, unless this device has a change still to send.
+  useEffect(() => {
+    if (!userId) return
+    const channel = supabase
+      .channel(`profile:${userId}`)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${userId}` }, ({ new: row }) => {
+        const next = row as Profile
+        setProfile((current) => (current ? { ...current, display_name: next.display_name, theme_preference: next.theme_preference, timezone: next.timezone } : current))
+        if (next.theme_preference && !unsentTheme.current) setTheme(next.theme_preference)
+      })
+      .subscribe()
+    return () => void supabase.removeChannel(channel)
+  }, [userId, setTheme])
+
   useEffect(() => {
     setProfile(null)
     setError(false)
@@ -59,7 +98,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     }
   }, [userId, setTheme, updateProfile])
 
-  return <Context value={{ profile, error, updateProfile }}>{children}</Context>
+  return <Context value={{ profile, error, updateProfile, saveTheme }}>{children}</Context>
 }
 
 export function useProfile() {

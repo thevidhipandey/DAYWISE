@@ -15,6 +15,7 @@ import { PlannerPage } from '@/features/planner/PlannerPage'
 import { TasksPage } from '@/features/tasks/TasksPage'
 import { AcademicsPage } from '@/features/academics/AcademicsPage'
 import { ThemeProvider } from '@/features/theme/ThemeProvider'
+import { UpdatePrompt } from '@/features/pwa/UpdatePrompt'
 import { queryClient } from '@/lib/query'
 
 // Wrapped brings the charting library, so it loads only when opened.
@@ -27,6 +28,7 @@ export function App() {
         <AuthProvider>
           <ProfileProvider>
             <ToastProvider>
+              <UpdatePrompt />
               <BrowserRouter>
                 <Routes>
                   <Route element={<GuestOnly />}>
