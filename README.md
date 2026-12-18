@@ -9,6 +9,8 @@ Your days, thoughtfully planned. React, TypeScript, Vite, Tailwind CSS and Supab
 
 The app needs Supabase keys in `.env`. Without them it shows a short setup note.
 
+`/` shows the landing page (`src/features/landing`) to signed-out visitors and the dashboard to signed-in people. Every other page asks for a sign-in.
+
 ## Connect Supabase
 
 1. Create a project at supabase.com.
