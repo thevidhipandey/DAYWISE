@@ -1,53 +1,80 @@
+<div align="center">
+
 # daywise.
 
-Your days, thoughtfully planned. React, TypeScript, Vite, Tailwind CSS and Supabase.
+**Your days, thoughtfully planned.**
 
-## Run it
+A calm, all-in-one personal productivity web app that brings your tasks, hour-by-hour schedule, habits, notes, academics, and weekly recaps into one clean workspace—without the clutter or corporate dashboard vibe.
 
-1. `npm install`
-2. `npm run dev`
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-daywise--by--v.netlify.app-2D2633?style=for-the-badge&logo=netlify&logoColor=white)](https://daywise-by-v.netlify.app)
+[![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20DB-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 
-The app needs Supabase keys in `.env`. Without them it shows a short setup note.
+<br />
 
-`/` shows the landing page (`src/features/landing`) to signed-out visitors and the dashboard to signed-in people. Every other page asks for a sign-in.
+<img src="public/daywise-light-banner.png" alt="daywise. preview banner" width="100%" />
 
-## Connect Supabase
+</div>
 
-1. Create a project at supabase.com.
-2. Run `supabase/schema.sql` once in its SQL Editor.
-3. If the project was set up from an older `schema.sql`, also run each file in `supabase/migrations/` once, in order (001 adds topic completion times, 002 turns on live updates).
-4. Copy `.env.example` to `.env` and fill in the project URL and publishable key. Never use a secret or `service_role` key.
-5. In Authentication > URL Configuration, set the Site URL to `http://localhost:5173` and add `http://localhost:5173/**` as a redirect URL.
-6. Restart `npm run dev`.
+---
 
-Later database changes go in `supabase/migrations/` as numbered files.
+## 💡 What is daywise.?
 
-## Where things live
+Most productivity apps make you juggle three different tools: one for your to-do list, another for your calendar, and a third for habits or class notes. **daywise.** puts everything you actually need to get through the day into one calm, minimalist space.
 
-- `src/app`: routes and the navigation list
-- `src/components`: brand, layout and shared controls
-- `src/features`: one folder per module (home, tasks, planner, habits, notes, academics, wrapped, events, subjects, editor, search, quick-add, auth, theme and account)
-- `src/lib`: the Supabase client, row types, dates and query helpers
-- `src/index.css`: every Light and Dark token
+Whether you're tracking a deadline, blocking out your afternoon hour by hour, or keeping a reading streak alive, `daywise.` keeps your day visible at a glance so you can focus on doing the work instead of organizing it.
 
-## How recurring tasks work
+---
 
-The first task of a series keeps the rule (`recurrence_rule`) and its date (`recurrence_date`). Each later occurrence is its own row, linked by `recurrence_parent_id`, and the pair of parent and date is unique, so two open devices can never add the same day twice. The app adds occurrences up to 60 days ahead, and further when the Planner shows a later month. Deleting or editing one occurrence never brings it back, and "This and later" starts a new series from that day.
+## ✨ What You Can Do
 
-## Notes
+### 📝 Daily Task Manager
+Add, prioritize, and check off your daily to-dos with priority labels (like `High`), scheduled times, and live progress tracking (e.g., `1 of 3 done`).
 
-Notes are written in Markdown (with GitHub-style lists and checklists, via `react-markdown` and `remark-gfm`). Raw HTML in a note is shown as text, never run, and links open in a new tab.
+### ⏰ Hour-by-Hour Planner
+Time-block your day cleanly so you can see where your hours are actually going—paired with a compact monthly calendar to keep track of dates and upcoming plans.
 
-## How Weekly Wrapped counts
+### 🔁 Habit Tracker
+Build daily consistency with lightweight habit check-ins (like morning pages or reading for 20 minutes) and visual streak counters to keep momentum going.
 
-A week runs Monday to Sunday in the time zone saved on the profile. Tasks done are tasks whose `completed_at` falls in the week; each repeat is its own row, so nothing is counted twice, and "tasks added" leaves out the repeats the app adds by itself. "On time" is the share of tasks due on days already reached that were finished by their due date. Focus time is the length of Planner time blocks that have a start and an end and have already happened. Carried forward lists tasks due in the week that were still open, once per repeating series. Once a week is over, its numbers are saved in `weekly_recap_snapshots` with the reflection, so later edits do not rewrite it. Charts use `recharts`, loaded only on the Wrapped page.
+### 📚 Notes & Academics
+Store quick thoughts, lecture notes, assignments, and exam deadlines right alongside your daily schedule instead of burying them in random tabs.
 
-## Sync and offline
+### 📊 Weekly Wrapped
+At the end of the week, get a simple, motivating recap of what you finished—because small steps add up.
 
-- The theme is saved on the device and on the account. A new device follows the account; an open device follows changes made elsewhere. A choice made offline is sent when the connection is back.
-- Open tabs and devices update by themselves through Supabase Realtime (`src/lib/realtime.ts`). Changes are gathered for a moment and then refetch only the lists they touch. Row Level Security applies to these updates too.
-- A small notice appears while the app cannot reach the network or Supabase.
+### 🌤️ Calm, Intentional UX
+- **Public Landing Page:** First-time visitors get a clean, bento-style preview of the app instead of hitting an immediate login wall.
+- **Seamless Auth Routing:** Already signed-in users are automatically taken straight to their dashboard.
+- **Reliable Account Emails:** Powered by Supabase Auth with custom SMTP via Brevo so sign-up confirmations and password resets actually arrive without hitting default rate limits.
 
-## Install it
+---
 
-The app is a Progressive Web App (`vite-plugin-pwa`). After `npm run build`, the built site can be installed from the browser, opens without a connection once it has been opened online, and offers a reload when a new version is ready. Your data is never stored by the service worker; only the app itself and its fonts are. Icons live in `public/` (`pwa-192.png`, `pwa-512.png`, `pwa-maskable-512.png`, `apple-touch-icon.png`). Install needs HTTPS or `localhost`.
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | React, TypeScript, Vite, Tailwind CSS |
+| **Backend & Database** | Supabase (PostgreSQL + Row Level Security) |
+| **Authentication** | Supabase Auth |
+| **Email Delivery** | Brevo SMTP Relay |
+| **Deployment** | Netlify (SPA routing via `public/_redirects`) |
+
+---
+
+## 🚀 Run It Locally
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/thevidhipandey/DAYWISE.git](https://github.com/thevidhipandey/DAYWISE.git)
+   cd DAYWISE
+---
+
+## 👤 Author
+
+**Vidhi Pandey**  
+First-year B.Tech Computer Science & Engineering student who loves building calm, clean web apps, interactive browser games, and thoughtful UI/UX.
+
+- **GitHub:** [@thevidhipandey](https://github.com/thevidhipandey)
+- **LinkedIn:** [linkedin.com/in/thevidhipandey](https://linkedin.com/in/thevidhipandey)
