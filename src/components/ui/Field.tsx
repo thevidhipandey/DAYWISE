@@ -1,4 +1,6 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import {
+  useId, type ComponentProps, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes,
+} from 'react'
 
 // 16px text stops iOS Safari from zooming in on focus.
 const control =
@@ -42,7 +44,7 @@ export function SelectField({ label, hint, children, ...props }: Shared & Select
   )
 }
 
-export function TextareaField({ label, hint, ...props }: Shared & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextareaField({ label, hint, ...props }: Shared & ComponentProps<'textarea'>) {
   const id = useId()
   return (
     <Wrapper id={id} label={label} hint={hint}>

@@ -8,7 +8,7 @@ export function Button({ variant = 'primary', className, type = 'button', ...pro
     <button
       type={type}
       className={cn(
-        'inline-flex h-[39px] items-center justify-center gap-2.5 rounded-control border border-edge px-3.5 text-[13px] font-medium',
+        'inline-flex h-[39px] shrink-0 items-center justify-center gap-2.5 rounded-control border border-edge px-3.5 text-[13px] font-medium',
         'transition-opacity hover:opacity-85 disabled:opacity-55',
         variant === 'primary' ? 'bg-cta text-cta-ink' : 'bg-control text-ink',
         className,

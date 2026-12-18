@@ -1,17 +1,28 @@
 import { useQuery } from '@tanstack/react-query'
-import { unwrap } from '@/lib/query'
+import { fetchAll, unwrap } from '@/lib/query'
 import { supabase } from '@/lib/supabase'
-import type { Subject, Task } from '@/lib/types'
+import type { Subject, Task, Topic } from '@/lib/types'
 
 export function useSubjects() {
   return useQuery({
     queryKey: ['subjects'],
     queryFn: () =>
-      unwrap<Subject[]>(supabase.from('subjects').select('id, name, code, color, is_archived').order('name')),
+      unwrap<Subject[]>(supabase.from('subjects').select('id, name, code, color, description, is_archived').order('name')),
   })
 }
 
-const TYPE_LABEL = { general: '', assignment: 'Assignment', exam: 'Exam' }
+export function useTopics() {
+  return useQuery({
+    queryKey: ['topics'],
+    queryFn: () =>
+      fetchAll<Topic>((start, end) =>
+        supabase.from('syllabus_topics').select('id, subject_id, title, is_completed, sort_order')
+          .order('sort_order').order('created_at').order('id').range(start, end),
+      ),
+  })
+}
+
+export const TYPE_LABEL = { general: '', assignment: 'Assignment', exam: 'Exam' }
 
 /** The quiet second line of a task: its subject, else its category, else its type. */
 export function useTaskContext() {

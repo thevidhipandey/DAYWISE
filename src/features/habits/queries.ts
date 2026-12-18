@@ -1,34 +1,39 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { subYears } from 'date-fns'
 import { useToast } from '@/components/ui/Toast'
-import { toISODate } from '@/lib/dates'
 import { fetchAll, unwrap } from '@/lib/query'
 import { supabase } from '@/lib/supabase'
 import type { Habit, HabitLog } from '@/lib/types'
 
-export function useActiveHabits() {
+const COLUMNS =
+  'id, title, description, icon, color, frequency_days, scheduled_time, start_date, target_per_week, is_paused, is_archived'
+
+/** Every habit, including paused and archived ones. */
+export function useHabits(select?: (habits: Habit[]) => Habit[]) {
   return useQuery({
-    queryKey: ['habits', 'active'],
+    select,
+    queryKey: ['habits'],
     queryFn: () =>
       unwrap<Habit[]>(
-        supabase.from('habits').select('id, title, icon, color, frequency_days, scheduled_time, start_date')
-          .eq('is_archived', false).eq('is_paused', false)
-          .order('scheduled_time', { nullsFirst: false }).order('created_at'),
+        supabase.from('habits').select(COLUMNS).order('scheduled_time', { nullsFirst: false }).order('created_at'),
       ),
   })
 }
 
-/** Check-ins from the past year, enough for current streaks and recent weeks. */
+export const isActive = (habit: Habit) => !habit.is_paused && !habit.is_archived
+const onlyActive = (habits: Habit[]) => habits.filter(isActive)
+
+export const useActiveHabits = () => useHabits(onlyActive)
+
+/** Every check-in, so streaks, best runs and history are exact. */
 export function useHabitLogs() {
   return useQuery({
     queryKey: ['habit-logs'],
-    queryFn: () => {
-      const since = toISODate(subYears(new Date(), 1))
-      return fetchAll<HabitLog>((from, to) =>
-        supabase.from('habit_logs').select('habit_id, completed_date').gte('completed_date', since)
+    staleTime: 5 * 60_000,
+    queryFn: () =>
+      fetchAll<HabitLog>((from, to) =>
+        supabase.from('habit_logs').select('habit_id, completed_date')
           .order('completed_date').order('habit_id').range(from, to),
-      )
-    },
+      ),
   })
 }
 
@@ -60,7 +65,7 @@ export function useToggleHabit() {
     onError: (_error, _variables, context) => {
       client.setQueryData(key, context?.before)
       toast('That change did not save. Check your connection and try again.')
+      void client.invalidateQueries({ queryKey: key })
     },
-    onSettled: () => client.invalidateQueries({ queryKey: key }),
   })
 }

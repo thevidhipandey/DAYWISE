@@ -23,3 +23,10 @@ export async function fetchAll<T>(page: (from: number, to: number) => PromiseLik
     if (batch.length < PAGE) return rows
   }
 }
+
+/** A "contains" filter over several columns, with the search text escaped for LIKE and then for PostgREST. */
+export function containsFilter(columns: string[], text: string) {
+  const like = text.replace(/[\\%_]/g, '\\$&')
+  const quoted = `"%${like.replace(/[\\"]/g, '\\$&')}%"`
+  return columns.map((column) => `${column}.ilike.${quoted}`).join(',')
+}

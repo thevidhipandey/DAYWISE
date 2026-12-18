@@ -1,11 +1,14 @@
 import { Outlet } from 'react-router'
 import { QuickAddProvider } from '@/features/quick-add/QuickAddProvider'
 import { SearchProvider } from '@/features/search/SearchProvider'
+import { ItemEditor } from '@/features/editor/ItemEditor'
+import { useRepeatingTasks } from '@/features/tasks/queries'
 import { MobileNav } from './MobileNav'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 
 export function AppShell() {
+  useRepeatingTasks()
   return (
     <QuickAddProvider>
       <SearchProvider>
@@ -27,6 +30,7 @@ export function AppShell() {
           </div>
         </div>
         <MobileNav />
+        <ItemEditor />
       </SearchProvider>
     </QuickAddProvider>
   )

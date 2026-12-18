@@ -1,7 +1,7 @@
 import { Checkbox } from '@/components/ui/Checkbox'
 import { useNow } from '@/features/account/useNow'
 import { useActiveHabits, useHabitLogs, useToggleHabit } from '@/features/habits/queries'
-import { currentStreak, isScheduledOn } from '@/features/habits/streak'
+import { datesDone, isScheduledOn, streakOf } from '@/features/habits/streak'
 import { useQuickAdd } from '@/features/quick-add/QuickAddProvider'
 import { Card, CardEmpty, CardError, CardLink, CardSkeleton, cardTitle } from './Card'
 
@@ -15,8 +15,8 @@ export function HabitOverview() {
   const ready = habits.data && logs.data
   const rows = ready
     ? habits.data.filter((habit) => isScheduledOn(habit, today)).map((habit) => {
-        const done = new Set(logs.data.filter((log) => log.habit_id === habit.id).map((log) => log.completed_date))
-        return { habit, checked: done.has(today), streak: currentStreak(habit, done, today) }
+        const done = datesDone(logs.data, habit.id)
+        return { habit, checked: done.has(today), streak: streakOf(habit, done, today) }
       })
     : []
   const checkedCount = rows.filter((row) => row.checked).length
@@ -61,7 +61,7 @@ export function HabitOverview() {
                 />
                 <span className="min-w-0 flex-1 truncate text-[13px] lg:text-sm">{habit.title}</span>
                 <span className="shrink-0 text-[11px] text-muted italic">
-                  {streak > 0 ? `${streak}-day streak` : 'Ready when you are'}
+                  {streak.current > 0 ? `${streak.current}-${streak.unit} streak` : 'Ready when you are'}
                 </span>
               </label>
             </li>

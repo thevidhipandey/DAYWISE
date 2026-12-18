@@ -8,6 +8,11 @@ import { AuthProvider } from '@/features/auth/AuthProvider'
 import { GuestOnly, RequireAuth } from '@/features/auth/RequireAuth'
 import { ToastProvider } from '@/components/ui/Toast'
 import { HomePage } from '@/features/home/HomePage'
+import { HabitsPage } from '@/features/habits/HabitsPage'
+import { NotesPage } from '@/features/notes/NotesPage'
+import { PlannerPage } from '@/features/planner/PlannerPage'
+import { TasksPage } from '@/features/tasks/TasksPage'
+import { AcademicsPage } from '@/features/academics/AcademicsPage'
 import { ThemeProvider } from '@/features/theme/ThemeProvider'
 import { queryClient } from '@/lib/query'
 import { SectionPage } from '@/pages/SectionPage'
@@ -31,9 +36,12 @@ export function App() {
                   <Route element={<RequireAuth />}>
                     <Route element={<AppShell />}>
                       <Route path="/" element={<HomePage />} />
-                      {sections.slice(1).map((section) => (
-                        <Route key={section.path} path={section.path} element={<SectionPage section={section} />} />
-                      ))}
+                      <Route path="/tasks" element={<TasksPage />} />
+                      <Route path="/planner" element={<PlannerPage />} />
+                      <Route path="/habits" element={<HabitsPage />} />
+                      <Route path="/notes" element={<NotesPage />} />
+                      <Route path="/academics" element={<AcademicsPage />} />
+                      <Route path="/wrapped" element={<SectionPage section={sections[6]} />} />
                       <Route path="/account" element={<AccountPage />} />
                     </Route>
                   </Route>

@@ -1,10 +1,13 @@
 import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react'
 
-const Context = createContext<((message: string) => void) | null>(null)
+type Action = { label: string; onClick: () => void }
+type Show = (message: string, action?: Action) => void
+
+const Context = createContext<Show | null>(null)
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toast, setToast] = useState<{ message: string } | null>(null)
-  const show = useCallback((message: string) => setToast({ message }), [])
+  const [toast, setToast] = useState<{ message: string; action?: Action } | null>(null)
+  const show = useCallback<Show>((message, action) => setToast({ message, action }), [])
 
   useEffect(() => {
     if (!toast) return
@@ -22,6 +25,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <p className="rounded-control border border-edge bg-popover px-4 py-2.5 text-[13px] shadow-lg">
             {toast.message}
+            {toast.action && (
+              <button
+                type="button"
+                onClick={() => {
+                  toast.action?.onClick()
+                  setToast(null)
+                }}
+                className="pointer-events-auto -my-2 ml-3 py-2 font-medium underline underline-offset-4"
+              >
+                {toast.action.label}
+              </button>
+            )}
           </p>
         )}
       </div>
