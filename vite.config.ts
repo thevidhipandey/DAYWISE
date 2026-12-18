@@ -9,7 +9,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'prompt', // a new version waits until the person chooses to reload
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['apple-touch-icon.png'],
       manifest: {
         name: 'daywise.',
         short_name: 'daywise.',
@@ -26,12 +26,13 @@ export default defineConfig({
           { src: '/pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
       workbox: {
         // The app shell and its code are kept on the device, so the app opens without a connection.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The favicon and the link-preview banner are large and only browsers and link previews fetch them.
+        globIgnores: ['**/favicon.png', '**/daywise-light-banner.png'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/auth\//],
         cleanupOutdatedCaches: true,
@@ -46,5 +47,19 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Libraries change less often than the app, so they get chunks of their own that stay cached between releases.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },
+            { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ },
+            { name: 'libs', test: /node_modules[\\/](@tanstack|date-fns|lucide-react)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   resolve: { tsconfigPaths: true }, // "@/..." comes from tsconfig.json
 })

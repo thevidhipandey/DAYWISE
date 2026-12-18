@@ -46,7 +46,7 @@ export function PlanBlock({ item, showTime, checkable, className }: Props) {
         className="h-full min-w-0 flex-1 px-2.5 py-[7px] text-left hover:opacity-75 lg:px-[7px] lg:py-[5px]"
       >
         <span className={cn('block truncate text-[13px] leading-[1.35] lg:text-[11.5px]', done && 'line-through opacity-75')}>{title}</span>
-        <span className="block truncate text-[10.5px] leading-[1.4] text-muted italic lg:text-[10px]">
+        <span className="block truncate text-[10.5px] leading-[1.4] text-ink/75 italic lg:text-[10px]">
           {KIND_LABEL[kind]}{showTime && time && ` · ${time}`}
         </span>
       </button>

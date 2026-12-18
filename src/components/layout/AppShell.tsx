@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router'
 import { QuickAddProvider } from '@/features/quick-add/QuickAddProvider'
 import { SearchProvider } from '@/features/search/SearchProvider'
@@ -29,7 +30,9 @@ export function AppShell() {
               <Topbar />
             </div>
             <main id="content" tabIndex={-1} className="mt-[26px] outline-none lg:mt-[23px]">
-              <Outlet />
+              <Suspense fallback={<p role="status" className="text-muted italic">Loading</p>}>
+                <Outlet />
+              </Suspense>
             </main>
           </div>
         </div>
